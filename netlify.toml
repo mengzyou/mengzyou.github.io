@@ -18,6 +18,9 @@ publish = "public"
 HUGO_VERSION = "0.111.3"
 NODE_VERSION = "v18.12.1"
 NPM_VERSION  = "8.19.2"
+# Hugo modules need Go. Netlify pins a Go version per project on first build,
+# which can be older than what Hugo 0.111 requires (it passes -modcacherw).
+GO_VERSION   = "1.21"
 
 [context.production.environment]
 HUGO_ENABLEGITINFO = "true"
