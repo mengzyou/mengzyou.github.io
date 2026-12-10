@@ -11,12 +11,17 @@
 command = "hugo mod tidy && hugo mod npm pack && npm install && npm install cytoscape@3.30.2 --no-save && hugo --gc --minify"
 publish = "public"
 
+# HUGO_VERSION must live in [build.environment] to apply to every context.
+# Without it Netlify uses the image's default Hugo (>=0.158), which removed the
+# `_internal/opengraph.html` template that toha v4 depends on.
+[build.environment]
+HUGO_VERSION = "0.111.3"
+NODE_VERSION = "v18.12.1"
+NPM_VERSION  = "8.19.2"
+
 [context.production.environment]
 HUGO_ENABLEGITINFO = "true"
 HUGO_ENV           = "production"
-HUGO_VERSION       = "0.111.3"
-NODE_VERSION       = "v18.12.1"
-NPM_VERSION        = "8.19.2"
 
 [context.split1]
 command = "hugo mod tidy && hugo mod npm pack && npm install && npm install cytoscape@3.30.2 --no-save && hugo --gc --minify --enableGitInfo"
