@@ -1,5 +1,12 @@
 [build]
-command = "hugo --gc --minify"
+# `npm install cytoscape@3.30.2` is required: cytoscape >=3.31 tightened its
+# package `exports` map and dropped "./dist/cytoscape.umd.js", which the toha v4
+# theme imports directly. 3.30.2 still exports "./dist/*", so the import resolves.
+# It must run AFTER Netlify's automatic `hugo mod npm pack` + `npm install`
+# (which rewrites package.json from the theme's package.hugo.json and would
+# otherwise drop the pin), hence it lives in the build command rather than in
+# package.json.
+command = "npm install cytoscape@3.30.2 --no-save && hugo --gc --minify"
 publish = "public"
 
 [context.production.environment]
@@ -10,7 +17,7 @@ NODE_VERSION       = "v18.12.1"
 NPM_VERSION        = "8.19.2"
 
 [context.split1]
-command = "hugo mod tidy && hugo mod npm pack && npm install && hugo --gc --minify --enableGitInfo"
+command = "hugo mod tidy && hugo mod npm pack && npm install && npm install cytoscape@3.30.2 --no-save && hugo --gc --minify --enableGitInfo"
 
     [context.split1.environment]
     HUGO_ENV     = "production"
@@ -19,7 +26,7 @@ command = "hugo mod tidy && hugo mod npm pack && npm install && hugo --gc --mini
     NPM_VERSION  = "8.19.2"
 
 [context.deploy-preview]
-command = "hugo mod tidy && hugo mod npm pack && npm install && hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
+command = "hugo mod tidy && hugo mod npm pack && npm install && npm install cytoscape@3.30.2 --no-save && hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
 
     [context.deploy-preview.environment]
     HUGO_VERSION = "0.111.3"
@@ -27,7 +34,7 @@ command = "hugo mod tidy && hugo mod npm pack && npm install && hugo --gc --mini
     NPM_VERSION  = "8.19.2"
 
 [context.branch-deploy]
-command = "hugo mod tidy && hugo mod npm pack && npm install && hugo --gc --minify -b $DEPLOY_PRIME_URL"
+command = "hugo mod tidy && hugo mod npm pack && npm install && npm install cytoscape@3.30.2 --no-save && hugo --gc --minify -b $DEPLOY_PRIME_URL"
 
     [context.branch-deploy.environment]
     HUGO_VERSION = "0.111.3"
