@@ -1,12 +1,14 @@
 [build]
-# `npm install cytoscape@3.30.2` is required: cytoscape >=3.31 tightened its
-# package `exports` map and dropped "./dist/cytoscape.umd.js", which the toha v4
-# theme imports directly. 3.30.2 still exports "./dist/*", so the import resolves.
-# It must run AFTER Netlify's automatic `hugo mod npm pack` + `npm install`
-# (which rewrites package.json from the theme's package.hugo.json and would
-# otherwise drop the pin), hence it lives in the build command rather than in
-# package.json.
-command = "npm install cytoscape@3.30.2 --no-save && hugo --gc --minify"
+# Explicit build pipeline (do not rely on Netlify's implicit Hugo steps):
+#   hugo mod tidy     - resolve the Hugo module (toha v4)
+#   hugo mod npm pack - generate package.json from the theme's package.hugo.json
+#   npm install       - install the theme's JS dependencies
+#   npm install cytoscape@3.30.2 - cytoscape >=3.31 tightened its package
+#     `exports` map and dropped "./dist/cytoscape.umd.js", which the toha v4
+#     theme imports directly. 3.30.2 still exports "./dist/*", so the import
+#     resolves. It must be installed AFTER `hugo mod npm pack`, which rewrites
+#     package.json from the theme and would otherwise drop the pin.
+command = "hugo mod tidy && hugo mod npm pack && npm install && npm install cytoscape@3.30.2 --no-save && hugo --gc --minify"
 publish = "public"
 
 [context.production.environment]
