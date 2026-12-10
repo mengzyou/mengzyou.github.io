@@ -16,7 +16,9 @@ jobs:
     - name: Setup Hugo
       uses: peaceiris/actions-hugo@v2.6.0
       with:
-        hugo-version: 'latest'
+        # Pinned: toha v4 relies on the `_internal/opengraph.html` template,
+        # which was removed in Hugo v0.158+. Match netlify.toml's HUGO_VERSION.
+        hugo-version: '0.111.3'
         extended: true
 
     - name: Update Hugo Modules
