@@ -12,6 +12,10 @@ description: Portfolio and personal blog of Mengz You.
 # specify the list of custom menus that you want to show in the top navbar.
 # they will be separated by a divider from the main menus.
 customMenus:
+- name: Privacy Policy
+  url: /privacy/
+  hideFromNavbar: true
+  showOnFooter: true
 # - name: Docs
 #   url: /docs/
 #   # specify whether to hide the menu item from top navbar or not.

@@ -16,6 +16,10 @@ customMenus:
   url: https://live.mengz.dev/
   hideFromNavbar: true
   showOnFooter: true
+- name: 隐私政策
+  url: /privacy/
+  hideFromNavbar: true
+  showOnFooter: true
 
 # Specify OpenGraph Headers
 openGraph:
